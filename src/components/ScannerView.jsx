@@ -24,7 +24,9 @@ const ScannerView = ({ setExtractedResult, setActiveView }) => {
     formData.append('document', file);
 
     try {
-      const res = await fetch('http://localhost:3001/api/kyb/process', {
+      // Use VITE_API_URL environment variable, defaulting to localhost if not found
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+      const res = await fetch(`${API_URL}/api/kyb/process`, {
         method: 'POST',
         body: formData
       });

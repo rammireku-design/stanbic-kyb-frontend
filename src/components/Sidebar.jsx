@@ -77,20 +77,28 @@ const Sidebar = ({ activeView, setActiveView }) => {
 
       {/* Footer Settings */}
       <div style={{ display: 'flex', flexDirection: 'column', padding: '16px 12px', borderTop: '1px solid var(--border-color)' }}>
-        <button style={{
-          display: 'flex', alignItems: 'center', gap: '12px',
-          padding: '10px 12px', borderRadius: '6px', border: 'none',
-          backgroundColor: 'transparent', color: 'var(--text-secondary)', fontWeight: '500',
-          cursor: 'pointer', textAlign: 'left', fontSize: '0.9rem'
+        <button 
+          onClick={() => setActiveView('settings')}
+          style={{
+            display: 'flex', alignItems: 'center', gap: '12px',
+            padding: '10px 12px', borderRadius: '6px', border: 'none',
+            backgroundColor: activeView === 'settings' ? 'var(--bg-elevated)' : 'transparent', 
+            color: activeView === 'settings' ? 'var(--accent-primary)' : 'var(--text-secondary)', 
+            fontWeight: activeView === 'settings' ? '600' : '500',
+            cursor: 'pointer', textAlign: 'left', fontSize: '0.9rem'
         }}>
           <Settings size={18} />
           Settings
         </button>
-        <button style={{
-          display: 'flex', alignItems: 'center', gap: '12px',
-          padding: '10px 12px', borderRadius: '6px', border: 'none',
-          backgroundColor: 'transparent', color: 'var(--text-secondary)', fontWeight: '500',
-          cursor: 'pointer', textAlign: 'left', fontSize: '0.9rem'
+        <button 
+          onClick={() => setActiveView('support')}
+          style={{
+            display: 'flex', alignItems: 'center', gap: '12px',
+            padding: '10px 12px', borderRadius: '6px', border: 'none',
+            backgroundColor: activeView === 'support' ? 'var(--bg-elevated)' : 'transparent', 
+            color: activeView === 'support' ? 'var(--accent-primary)' : 'var(--text-secondary)', 
+            fontWeight: activeView === 'support' ? '600' : '500',
+            cursor: 'pointer', textAlign: 'left', fontSize: '0.9rem'
         }}>
           <HelpCircle size={18} />
           Support

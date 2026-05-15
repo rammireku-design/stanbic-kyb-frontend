@@ -3,6 +3,10 @@ import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 import ScannerView from './components/ScannerView';
 import ResultProfileView from './components/ResultProfileView';
+import DashboardView from './components/DashboardView';
+import RiskAnalysisView from './components/RiskAnalysisView';
+import SettingsView from './components/SettingsView';
+import SupportView from './components/SupportView';
 import './index.css';
 
 function App() {
@@ -39,11 +43,10 @@ function App() {
             </div>
           )}
 
-          {(activeView === 'dashboard' || activeView === 'risk') && (
-            <div style={{ padding: '4rem', textAlign: 'center' }}>
-              <h3 style={{ color: 'var(--text-secondary)' }}>This module is currently being built in Phase 2.</h3>
-            </div>
-          )}
+          {activeView === 'dashboard' && <DashboardView />}
+          {activeView === 'risk' && <RiskAnalysisView />}
+          {activeView === 'settings' && <SettingsView />}
+          {activeView === 'support' && <SupportView />}
         </main>
       </div>
     </div>
